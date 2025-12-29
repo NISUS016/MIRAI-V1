@@ -1,0 +1,7 @@
+flask==2.3.0
+requests==2.31.0
+pygame==2.2.0
+kokoro-tts==2.3.0
+python-dotenv==1.0.0
+numpy==2.0.2
+soundfile==0.13.0

@@ -1,0 +1,28 @@
+TASK: Phase 9 Overhaul - Resizable High-Fidelity UI
+
+1. RESIZABLE WINDOW ARCHITECTURE (src/avatar_display.py):
+   - Initialize the window with 'pygame.RESIZABLE | pygame.DOUBLEBUF'.
+   - Implement a 'Relative Layout' system. Do NOT use fixed coordinates (e.g., 400, 300). Use 'screen.get_width() * 0.5' for the orb position.
+   - Handle the 'VIDEORESIZE' event to update the drawing surfaces and coordinate constants in real-time.
+
+2. THE "MIRAI V1" GRADIENT ORB (Visual Depth):
+   - STOP using concentric circles. Instead, create a 'GlowSurface' using a radial gradient with an alpha channel (RGBA).
+   - CORE: A solid-colored cyan sphere (#00f2ff).
+   - OUTER GLOW: Apply an Additive Blending mode ('BLEND_RGB_ADD') to a secondary surface that mimics a 'Bloom' effect.
+   - DEPTH: Stack three layers of these surfaces, each pulsing at slightly different speeds to create a volumetric, 3D energy feel.
+
+3. THE "FAMILIAR" CHAT HUD (Labels & History):
+   - Bring back the text box, but make it a "Cinematic Overlay" at the bottom of the screen.
+   - LABELS: Format every dialogue line as:
+     - "YOU: [User Input]" (Color: White/Light Gray)
+     - "MIRAI: [AI Output]" (Color: Neon Cyan)
+   - HISTORY: Store the last 5-10 dialogue lines in a 'HistoryBuffer'. Render them with decreasing transparency (the oldest lines fade away) to keep the screen clean.
+
+4. ENERGY PARTICLES (The "Alive" Detail):
+   - Implement a lightweight particle engine where tiny light specks drift slowly away from the Orb.
+   - Particles should "flicker" and have a 2-second lifespan.
+   - When Mirai is speaking, double the particle emission rate to simulate energy output.
+
+5. INTEGRATED TYPING:
+   - Ensure the keyboard input is captured directly within the Pygame window (no more terminal jumping).
+   - Display the current active typing line at the very bottom, labeled "YOU: ".
